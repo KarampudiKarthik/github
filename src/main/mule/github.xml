@@ -11,7 +11,7 @@ http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/
 	<configuration-properties doc:name="Configuration properties" doc:id="af68ac78-fd16-4b7d-8531-c59e921c5154" file="properties.yaml" />
 	<flow name="githubFlow" doc:id="577fa5c5-b7fa-474f-b7e6-f569776e649c" >
 		<http:listener doc:name="Listener" doc:id="32bf8ab4-baea-4953-9d94-f0d93462991c" config-ref="HTTP_Listener_config" path="/git"/>
-		<logger level="INFO" doc:name="Logger" doc:id="083b6a2b-f83c-4d03-919c-e4f57b3dd294" message="process started"/>
+		<logger level="INFO" doc:name="start Logger" doc:id="083b6a2b-f83c-4d03-919c-e4f57b3dd294" message="process started"/>
 		<set-variable value="5" doc:name="num1" doc:id="bee6c783-2f8e-44a7-9d63-dc6b07ff4774" variableName="num1"/>
 		<set-variable value="3" doc:name="num 2" doc:id="9a1c1cc2-0955-48ee-8090-820cfa1cad2c" variableName="num2"/>
 		<ee:transform doc:name="Transform Message" doc:id="1be40228-1339-439c-ad0f-d3756deffc62" >
@@ -21,11 +21,12 @@ output application/json
 ---
 {
 "addition": (vars.num1 as Number + vars.num2 as Number),
-"sub": (vars.num1 as Number - vars.num2 as Number)
+"sub": (vars.num1 as Number - vars.num2 as Number),
+"mul": (vars.num1 as Number * vars.num2 as Number)
 }
 ]]></ee:set-payload>
 			</ee:message>
 		</ee:transform>
-		<logger level="INFO" doc:name="Logger" doc:id="ccca8e21-6ad8-4813-b5f9-a415bbd4faf6" message="process ended"/>
+		<logger level="INFO" doc:name="end Logger" doc:id="ccca8e21-6ad8-4813-b5f9-a415bbd4faf6" message="process ended"/>
 	</flow>
 </mule>
